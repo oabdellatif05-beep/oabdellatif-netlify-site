@@ -3,6 +3,7 @@
 /contact    /#contact    301
 /contact/   /#contact    301
 /cv         /resume/     301
+/cv/        /resume/     301
 # D-201 was renamed when the agentic work at Ramhan became one project
 /work/ai-drawing-review    /work/agentic-delivery/    301
 /work/ai-drawing-review/   /work/agentic-delivery/    301
