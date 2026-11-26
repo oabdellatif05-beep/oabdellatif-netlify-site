@@ -7,3 +7,7 @@
 /work/ai-drawing-review    /work/agentic-delivery/    301
 /work/ai-drawing-review/   /work/agentic-delivery/    301
 /resume.pdf /resume/omar-abdellatif-resume.pdf 302
+# Addresses from the earlier oabdellatif.com (Astro) site, so old CV and LinkedIn links keep working
+/omar-abdellatif-cv.pdf  /resume/omar-abdellatif-resume.pdf  301
+/og-home.jpg  /img/og.jpg  301
+/og-cv.jpg    /img/og.jpg  301
