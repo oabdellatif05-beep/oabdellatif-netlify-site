@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramhan Work Dashboard</title>
+<link href="/fonts/embed/archivo.css" rel="stylesheet">
+<style>
+/* VOICE work: an acting engineering manager's board, read by him daily and shown on his site
+   IDEA an architect's drawing sheet: paper, black linework, red revision clouds, a title block, agents as blue stamps
+   PICTURE today's to-dos as the drawing's main view, with the two agent run stamps beside it; 614 villas drawn one cell each
+   COLOUR paper white, ink black, redline red for what needs Omar, blueline for agents, site green for done
+   TYPE Archivo expanded 800 for titles + Archivo for text
+   LAYOUT laptop: to-do list 2/3 left, run panel + figures right; then agents, tasks, villas, Flow 80. Phone: one column, list first */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#121418);--ink:light-dark(#14161a,#ebe8e1);--mut:light-dark(#61646b,#a2a5ad);--rule:light-dark(#d8d4c8,#2d3139);--card:light-dark(#ffffff,#1a1d23);--red:light-dark(#d1281e,#ff6a5c);--blue:light-dark(#1d4fd8,#86a8ff);--green:light-dark(#2e7d32,#6cc070);--amber:light-dark(#d97706,#f4a340);--soft:light-dark(#f1efe8,#20242b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:6px}
+h3{font-size:18px}
+p{margin:0}
+.mut{color:var(--mut)}
+.sm{font-size:14px}
+.tb{border-bottom:3px solid var(--ink);padding-bottom:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
+.blk{display:grid;grid-template-columns:repeat(3,minmax(0,auto));overflow-wrap:anywhere;border:1.5px solid var(--ink);font-size:13px}
+.blk div{padding:6px 12px;border-left:1.5px solid var(--ink)}.blk div:first-child{border-left:0}
+.blk b{display:block;font-size:15px}
+.safe{display:flex;align-items:center;gap:10px;font-size:14px;margin-top:12px;cursor:pointer;min-height:44px}
+.safe input{width:20px;height:20px;accent-color:var(--blue)}
+.hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;margin-top:26px}
+.sheet{background:var(--card);border:1.5px solid var(--ink);padding:18px 20px 12px}
+.sheet header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:10px}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--rule);align-items:start}
+.todo li:last-child{border-bottom:0}
+.chk{width:30px;height:30px;border:1.5px solid var(--ink);background:transparent;border-radius:3px;cursor:pointer;margin-top:2px;color:var(--green);font:800 18px Archivo,system-ui,sans-serif}
+.chk:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.todo .t{font-weight:600}
+.todo .d{font-size:14px;color:var(--mut)}
+.tag{font-size:13px;white-space:nowrap;border:1px solid var(--rule);padding:1px 8px;border-radius:20px;color:var(--mut)}
+.todo li.done .t,.todo li.done .d{text-decoration:line-through;color:var(--mut)}
+.cloud{color:var(--red);font-weight:700}
+.side{display:grid;gap:16px;align-content:start}
+.run{border:2px solid var(--blue);padding:16px;background:color-mix(in srgb,var(--blue) 6%,var(--card));border-radius:2px}
+.run .who{display:flex;gap:10px;align-items:center}
+.stamp{width:42px;height:42px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;color:var(--blue);font:800 13px Archivo,system-ui,sans-serif;flex:none}
+.btn{margin-top:12px;width:100%;min-height:46px;border:0;background:var(--blue);color:#fff;font:700 16px Archivo,system-ui,sans-serif;border-radius:2px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue);min-height:40px;font-size:14px;margin-top:8px}
+.steps{list-style:none;padding:0;margin:10px 0 0;font-size:14px;display:none}
+.steps li{padding:3px 0 3px 22px;position:relative;color:var(--mut)}
+.steps li::before{content:"";position:absolute;left:4px;top:10px;width:9px;height:9px;border:1.5px solid currentColor;border-radius:50%}
+.steps li.on{color:var(--ink)}.steps li.ok{color:var(--green)}.steps li.ok::before{background:currentColor}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1.5px solid var(--ink)}
+.figs div{padding:10px 12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.figs div:nth-child(2n){border-right:0}
+.figs b{display:block;font-size:clamp(24px,3vw,30px);font-stretch:112%;line-height:1.1}
+.figs span{font-size:13px;color:var(--mut)}
+.agents{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+.ag{border:1.5px solid var(--ink);background:var(--card);padding:16px;display:flex;flex-direction:column;gap:10px}
+.ag.h{border-style:dashed}
+.ag .k{font-size:13px;color:var(--mut)}
+.ag ul{margin:0;padding:0;list-style:none;font-size:14px}
+.ag li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;padding:5px 0;border-top:1px solid var(--rule)}
+.pill{font-size:12px;font-weight:700;padding:1px 8px;border-radius:20px;white-space:nowrap;align-self:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{min-height:38px;padding:0 14px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14px Archivo,system-ui,sans-serif;border-radius:20px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tasks{border-top:3px solid var(--ink)}
+.task{display:grid;grid-template-columns:62px minmax(0,2.2fr) minmax(0,1fr) 140px 120px;gap:10px 16px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:start}
+.task .id{font:800 20px Archivo,system-ui,sans-serif;font-stretch:112%}
+.task summary{cursor:pointer;font-weight:700;list-style:none}
+.task summary::-webkit-details-marker{display:none}
+.task summary::after{content:" +";color:var(--mut)}
+.task details[open] summary::after{content:" −"}
+.parts{margin:8px 0 0;padding:0;list-style:none;font-size:14px}
+.parts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:5px 0 5px 12px;border-left:2px solid var(--rule)}
+.bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--blue)}
+.agt{font-size:13px;color:var(--blue);font-weight:700}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;margin-top:18px}
+.isl{display:grid;grid-template-columns:76px minmax(0,1fr) 52px;gap:10px;align-items:center;padding:5px 0}
+.cells{display:flex;flex-wrap:wrap;gap:2px}
+.cells i{width:9px;height:9px;border-radius:1px}
+.pct{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:2px 12px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.tr .bar{grid-column:1/-1;margin-top:2px}
+.tr b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+footer{border-top:3px solid var(--ink);font-size:14px;color:var(--mut)}
+@media(max-width:900px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.agents{grid-template-columns:repeat(2,minmax(0,1fr))}.task{grid-template-columns:52px minmax(0,1fr) 120px}.task .w,.task .f{display:none}}
+@media(max-width:600px){.tb{grid-template-columns:minmax(0,1fr)}.agents{grid-template-columns:minmax(0,1fr)}.task{grid-template-columns:44px minmax(0,1fr)}.task .s{grid-column:2}.todo li{grid-template-columns:40px minmax(0,1fr)}.todo .tag{grid-column:2;justify-self:start}.cells i{width:7px;height:7px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+  <div class="tb">
+    <div>
+      <p class="mut sm" id="who">Omar Abdellatif · Acting Engineering Manager · Ramhan Island, Abu Dhabi</p>
+      <h1 id="headline">Today's to-dos</h1>
+    </div>
+    <div>
+      <div class="blk"><div>Project<b>Ramhan Island</b></div><div>As of<b id="asof"></b></div><div>Source<b>Master_Log.xlsx</b></div></div>
+      <label class="safe"><input type="checkbox" id="safe"> Portfolio-safe view (hides names)</label>
+    </div>
+  </div>
+  <div class="hero">
+    <section class="sheet" aria-label="Today's to-dos">
+      <header><h2>Today</h2><span class="mut sm" id="todoCount"></span></header>
+      <ul class="todo" id="todo"></ul>
+    </section>
+    <aside class="side">
+      <div class="run" id="runSweep">
+        <div class="who"><span class="stamp">LS</span><div><h3>Log Sweep Agent</h3><p class="sm mut">Daily coordination: Outlook → logs, to-do, dashboard, drafts</p></div></div>
+        <button class="btn" data-run="sweep">Run daily sweep</button>
+        <ol class="steps"></ol>
+      </div>
+      <div class="run" id="runMh">
+        <div class="who"><span class="stamp">MR</span><div><h3>Manhole Revision Agent</h3><p class="sm mut">Checks precast manhole drawings against MEP, excavation and landscape levels</p></div></div>
+        <button class="btn" data-run="mh">Run manhole revisions</button>
+        <ol class="steps"></ol>
+      </div>
+      <div class="figs" id="figs"></div>
+      <div class="sheet" style="padding:14px 16px"><h3>Next follow-ups</h3><ul class="parts" id="fus" style="margin-top:6px"></ul></div>
+    </aside>
+  </div>
+</div></div>
+
+<div class="band" style="background:var(--soft)"><div class="wrap">
+  <h2>Agents and the work they own</h2>
+  <p class="mut">Each major task has an owner. Agents run in Claude with Omar's Outlook and log folder; everything outgoing is drafted for Omar to send.</p>
+  <div class="agents" id="agents"></div>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <h2>Tasks before handover</h2>
+  <p class="mut" id="taskSum"></p>
+  <div class="chips" id="chips"></div>
+  <div class="tasks" id="tasks"></div>
+</div></div>
+
+<div class="band" style="background:var(--soft)"><div class="wrap">
+  <div class="grid2">
+    <section>
+      <h2 id="mhTitle">Precast manholes</h2>
+      <p class="mut sm">Every villa is one cell, grouped by island.</p>
+      <div id="islands" style="margin-top:14px"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+    <section>
+      <h2 id="flTitle">Villa 80 (Flow) shop drawings</h2>
+      <p class="mut sm">Submitted against expected, by trade.</p>
+      <div id="trades" style="margin-top:14px"></div>
+    </section>
+  </div>
+</div></div>
+
+<footer class="band"><div class="wrap">
+  <p>Data from Master_Log.xlsx as of <span id="asof2"></span>. The run buttons are previews and aren't connected yet: to run an agent, ask Claude to run "update" (log sweep) or the manhole review.</p>
+</div></footer>
+
+<script>
+{
+const D = {"today": [{"done": false, "text": "Submit Flow 80 finishing elevations", "task": "1", "who": "ACC (you)", "detail": "ARC-1471 equivalent for Flow 80."}, {"done": false, "text": "Submit Flow 80 GRC (retitle from T5-2M ARC-817)", "task": "1", "who": "ACC (you)", "detail": "Now ACC's, not GRC subcon."}, {"done": false, "text": "Share the corrected IFC Revit model with Flow 80 subcons", "task": "1", "who": "All Flow 80 subcons", "detail": "Received 24 Nov from the consultant (consultant, 'VILLA FLOW 80 REVIT MODEL')."}, {"done": false, "text": "Review joinery subcon wardrobe and vanity SDs", "task": "1", "who": "joinery subcon", "detail": "joinery subcon asked on 24 Nov."}, {"done": false, "text": "Send stone subcon the latest floor drain locations", "task": "1", "who": "stone subcon; MEP", "detail": "Reply drafted in Outlook. Their L1 SD due 27 Nov."}, {"done": false, "text": "Review manholes waiting on you: Flow 41, Bay 26", "task": "4", "who": "team member, team member", "detail": "Flow 41: email says T4A-1M, log says T4A-2M."}, {"done": false, "text": "First look: water tank / electrical / garbage room alum works vs concrete pads", "task": "12-14", "who": "aluminium subcon, aluminium subcon", "detail": "High priority."}, {"done": false, "text": "Chase T5A-3/T5A-4 subcons", "task": "16", "who": "marble subcon B, marble subcon A, metalwork subcon, ceiling subcon, MEP", "detail": "marble subcon A asked document controller for the latest structural drawings + Revit (24 Nov)."}, {"done": false, "text": "Reply to aluminium subcon: T3-1 Flow pergola (Submittal 11397) status", "task": "19", "who": "aluminium subcon (alum subcon)", "detail": "Chased 25 Nov 9:29 and 9:34. Reply drafted in Outlook."}, {"done": false, "text": "Follow up draftsman: landscape SD and T1 parking dry partition", "task": "2, 11", "who": "draftsman", "detail": ""}, {"done": false, "text": "Follow up surveyor and surveyor: Pearl coordinates", "task": "8", "who": "surveyor, surveyor", "detail": "Only Pearl left."}, {"done": false, "text": "T4A Dining Room: Share site pelmet dims with consultant", "task": "", "who": "RCP subcon", "detail": ""}, {"done": false, "text": "Chase T2 Dining Room dims from site engineer & speak with Engineering Manager", "task": "", "who": "", "detail": ""}], "tasks": [{"name": "Villa 80 (Flow, Ph3-N2-80) shop drawings", "status": "In progress", "pct": 0.179, "who": "ACC (you, structural, structural); subcons: ceiling subcon, joinery subcon, aluminium subcon, AMC, kitchen subcon, Apache, stone subcon, metalwork subcon; MEP team", "pos": "GA and masonry submitted 24 Nov. Subcons have GA/masonry; awaiting their SDs.", "next": "Share corrected IFC model; submit elevations + GRC; review joinery subcon.", "id": "1", "area": "Submissions", "pri": "High", "fu": "27 Nov", "parts": [{"name": "Corrected IFC models received → share with subcons", "status": "Not started", "pct": 0.0, "who": "All subcons", "pos": "Received 24 Nov (consultant, Revit model).", "next": "Share today."}, {"name": "GA and masonry to subcons; awaiting their SDs", "status": "Waiting on others", "pct": 0.093, "who": "All Flow 80 subcons", "pos": "stone subcon L1 SD due 27 Nov. Others: no dates yet.", "next": "Chase anyone without a date."}, {"name": "joinery subcon wardrobes, vanities, etc.", "status": "Pending my review", "pct": 0.2, "who": "joinery subcon (joinery subcon, joinery subcon)", "pos": "Doors reviewed 24 Nov (laundry door 1010 mm OK). Wardrobes + vanities waiting on you.", "next": "Review and reply."}, {"name": "Finishing elevations and GRC (ACC)", "status": "In progress", "pct": 0.6, "who": "ACC (you)", "pos": "Working on both 25 Nov.", "next": "Submit today."}, {"name": "Reinforcement (ACC Structural)", "status": "Waiting on others", "pct": 0.0, "who": "structural engineer, structural engineer", "pos": "Requested 24 Nov 1:21 PM; IFC link sent 1:32 PM.", "next": "Follow up 1 Dec if no reply."}]}, {"name": "Landscape SD", "status": "In progress", "pct": 0.5, "who": "draftsman", "pos": "In progress with draftsman.", "next": "Follow up with draftsman.", "id": "2", "area": "Drawings", "pri": "Medium", "fu": "26 Nov", "parts": []}, {"name": "Manholes: review and log", "status": "Pending my review", "pct": 0.664, "who": "Egypt team (team member, team member, team member); Eng. MEP engineer; team lead", "pos": "Pending review by you and MEP engineer. See the KPI cards for counts. No forwards to site from MEP engineer since 20 Nov.", "next": "Clear your queue; chase MEP engineer; give revisions to team lead when he's back.", "id": "4", "area": "Manholes", "pri": "High", "fu": "26 Nov", "parts": [{"name": "Completed (Sent to Site + Cast in situ)", "status": "On track", "pct": 0.664, "who": "MEP engineer", "pos": "See Manhole Summary.", "next": ""}, {"name": "Waiting on you", "status": "Pending my review", "pct": null, "who": "team member, team member", "pos": "1 plots (Flow 41, Bay 26)", "next": "Review."}, {"name": "With MEP engineer (to send to site)", "status": "Waiting on others", "pct": null, "who": "Eng. MEP engineer", "pos": "32 plots: your OKs from 21, 24, 25 Nov not yet forwarded", "next": "Chase MEP engineer."}, {"name": "Revisions back with team", "status": "Waiting on others", "pct": null, "who": "team member, team member, team member", "pos": "Marine 1; Bay 29; Flow 47; Creek 29, 30, 31, 32.", "next": "Check resubmissions."}, {"name": "Give your revisions to team lead", "status": "On hold", "pct": null, "who": "team lead", "pos": "When he's back.", "next": ""}]}, {"name": "Beach stairs precast", "status": "Waiting on others", "pct": 0.4, "who": "precast subcon", "pos": "Waiting on precast subcon's cost estimates.", "next": "Chase precast subcon for the estimate.", "id": "5", "area": "Precast", "pri": "Medium", "fu": "30 Nov", "parts": []}, {"name": "B+R resubmissions (only if major)", "status": "Not started", "pct": 0.0, "who": "ACC + subcons", "pos": "Not looked at yet.", "next": "Later.", "id": "6", "area": "Submissions", "pri": "Low", "fu": "", "parts": [{"name": "ACC", "status": "Not started", "pct": 0.0, "who": "ACC", "pos": "", "next": ""}, {"name": "Subcontractors", "status": "Not started", "pct": 0.0, "who": "Subcons", "pos": "", "next": ""}]}, {"name": "Model handover", "status": "Not started", "pct": 0.0, "who": "ACC BIM", "pos": "Not looked at yet. Most work is for the Phase 1 models.", "next": "Later.", "id": "7", "area": "BIM", "pri": "Low", "fu": "", "parts": []}, {"name": "Coordinates", "status": "In progress", "pct": 0.5, "who": "surveyor, surveyor", "pos": "All islands coordinated except Pearl.", "next": "Follow up on Pearl.", "id": "8", "area": "Setting out", "pri": "Medium", "fu": "27 Nov", "parts": [{"name": "All islands except Pearl", "status": "Done", "pct": 1.0, "who": "surveyor, surveyor", "pos": "Complete.", "next": ""}, {"name": "Pearl", "status": "In progress", "pct": 0.5, "who": "surveyor, surveyor", "pos": "Remaining.", "next": "Follow up."}, {"name": "surveyor: coordinates as per site needs", "status": "Not started", "pct": 0.0, "who": "surveyor", "pos": "After Pearl.", "next": ""}]}, {"name": "EMS submittals out of EMS", "status": "Not started", "pct": 0.0, "who": "document controller", "pos": "Not looked at yet.", "next": "Later.", "id": "10", "area": "Document control", "pri": "Low", "fu": "", "parts": []}, {"name": "T1 parking dry partition, external ceiling and dry partition", "status": "In progress", "pct": 0.5, "who": "draftsman; Engineering Manager (CAD)", "pos": "In progress with draftsman.", "next": "Follow up with draftsman.", "id": "11", "area": "Drawings", "pri": "Medium", "fu": "26 Nov", "parts": []}, {"name": "Alum works for sheds: water tank, electrical room, garbage room", "status": "Not started", "pct": 0.0, "who": "aluminium subcon, aluminium subcon", "pos": "Not looked at yet.", "next": "Revise the shed alum works and check they align with the concrete pads.", "id": "12-14", "area": "Alum works", "pri": "High", "fu": "26 Nov", "parts": [{"name": "Water tank", "status": "Not started", "pct": 0.0, "who": "aluminium subcon / aluminium subcon", "pos": "", "next": "Check against concrete pads."}, {"name": "Electrical room", "status": "Not started", "pct": 0.0, "who": "aluminium subcon / aluminium subcon", "pos": "", "next": "Check against concrete pads."}, {"name": "Garbage room", "status": "Not started", "pct": 0.0, "who": "aluminium subcon / aluminium subcon", "pos": "", "next": "Check against concrete pads."}]}, {"name": "Parking doors level", "status": "On track", "pct": 0.5, "who": "team member (for site engineer)", "pos": "team member does 5 plots a day, updating the Excel in site engineer's shared folder.", "next": "Spot-check progress.", "id": "15", "area": "Levels", "pri": "Medium", "fu": "28 Nov", "parts": []}, {"name": "T5A-4 & T5A-3 + mirror: added wall in staircase", "status": "Waiting on others", "pct": 0.4, "who": "marble subcon B, marble subcon A, metalwork subcon, ceiling subcon, MEP team", "pos": "Models and CAD shared with subcons; RCP shared with MEP. T5A-4M RCP SD folded in here.", "next": "Follow up with subcons.", "id": "16", "area": "Submissions", "pri": "High", "fu": "26 Nov", "parts": [{"name": "Masonry", "status": "Pending my review", "pct": 0.8, "who": "ACC", "pos": "Revised, under review.", "next": ""}, {"name": "RCP (incl. T5A-4M RCP SD)", "status": "Waiting on others", "pct": 0.3, "who": "ceiling subcon; MEP", "pos": "RCP shared with MEP.", "next": "Follow up."}, {"name": "Handrail", "status": "Waiting on others", "pct": 0.3, "who": "metalwork subcon", "pos": "", "next": "Follow up."}, {"name": "MEP", "status": "Waiting on others", "pct": 0.3, "who": "MEP team", "pos": "Mechanical to coordinate with acoustic specialist.", "next": "Follow up."}, {"name": "Marble and mirrors", "status": "Waiting on others", "pct": 0.3, "who": "marble subcon B (T5A-4), marble subcon A (T5A-3)", "pos": "marble subcon A asked for latest structural drawings + Revit (24 Nov).", "next": "Follow up."}]}, {"name": "XBD wardrobe shelf profile", "status": "Not started", "pct": 0.1, "who": "Engineering Manager; consultant; consultant", "pos": "At the consultant with consultant: 2 holes to be added at each end of the wardrobe shelf for MEP.", "next": "Speak with Engineering Manager.", "id": "17", "area": "Joinery", "pri": "Medium", "fu": "26 Nov", "parts": []}, {"name": "Manhole cover levels per site needs", "status": "On hold", "pct": 0.0, "who": "team lead", "pos": "Ready to hand over.", "next": "Give to team lead when he's back.", "id": "18", "area": "Manholes", "pri": "Medium", "fu": "", "parts": []}, {"name": "aluminium subcon T3-1 (Flow) pergola: Submittal 11397 approval status", "status": "Pending my review", "pct": 0.0, "who": "aluminium subcon (alum subcon)", "pos": "aluminium subcon chased twice on 25 Nov.", "next": "Check the status and reply (draft in Outlook).", "id": "19", "area": "Submissions", "pri": "Medium", "fu": "25 Nov", "parts": []}], "islands": [{"name": "Views", "villas": 83, "c": [72, 11, 0, 0, 0, 0, 0]}, {"name": "Marine", "villas": 67, "c": [57, 0, 9, 0, 1, 0, 0]}, {"name": "Waters", "villas": 63, "c": [38, 25, 0, 0, 0, 0, 0]}, {"name": "Creek", "villas": 68, "c": [34, 7, 6, 0, 4, 0, 17]}, {"name": "Zen", "villas": 51, "c": [22, 1, 0, 0, 1, 2, 25]}, {"name": "Flow", "villas": 84, "c": [32, 1, 13, 0, 2, 0, 36]}, {"name": "Pearl", "villas": 49, "c": [14, 2, 0, 0, 0, 1, 32]}, {"name": "Bay", "villas": 71, "c": [14, 0, 4, 1, 6, 0, 46]}, {"name": "Breeze", "villas": 55, "c": [0, 55, 0, 0, 0, 0, 0]}, {"name": "Cove", "villas": 23, "c": [0, 23, 0, 0, 0, 0, 0]}], "trades": [{"t": "GA", "co": "ACC (us)", "e": 5, "s": 5, "st": "Submitted"}, {"t": "Masonry", "co": "ACC (us)", "e": 3, "s": 3, "st": "Submitted"}, {"t": "Finishing Elevations", "co": "ACC (us)", "e": 1, "s": 0, "st": "Not submitted"}, {"t": "Tiling (ACC scope)", "co": "ACC (us)", "e": 3, "s": 0, "st": "Not submitted"}, {"t": "Reinforcement", "co": "ACC Structural", "e": 11, "s": 0, "st": "Not submitted"}, {"t": "MEP", "co": "MEP team", "e": 51, "s": 0, "st": "Not submitted"}, {"t": "RCP", "co": "ceiling subcon", "e": 1, "s": 0, "st": "Not submitted"}, {"t": "Wooden doors and vanities", "co": "joinery subcon", "e": 5, "s": 1, "st": "Partially submitted"}, {"t": "Aluminum windows and doors", "co": "aluminium subcon", "e": 2, "s": 0, "st": "Not submitted"}, {"t": "Waterproofing", "co": "waterproofing subcon", "e": 3, "s": 0, "st": "Not submitted"}, {"t": "Kitchen layout", "co": "kitchen subcon", "e": 1, "s": 0, "st": "Not submitted"}, {"t": "Shower partitions", "co": "glazing subcon", "e": 1, "s": 0, "st": "Not submitted"}, {"t": "Marble and stone", "co": "stone subcon", "e": 7, "s": 0, "st": "Not submitted"}, {"t": "Metalworks (staircase handrail)", "co": "metalwork subcon", "e": 1, "s": 0, "st": "Not submitted"}, {"t": "Retitle from T5-2M (owner TBD)", "co": "ACC or subcon (TBD)", "e": 2, "s": 0, "st": "Not submitted"}], "t5a": [{"t": "MEP", "co": "MEP team", "st": "Not submitted"}, {"t": "RCP", "co": "ceiling subcon", "st": "Not submitted"}, {"t": "Marble and tiling", "co": "marble subcon A", "st": "Not submitted"}, {"t": "Marble and tiling", "co": "marble subcon B", "st": "Not submitted"}, {"t": "Metalworks (staircase handrail)", "co": "metalwork subcon", "st": "Not submitted"}], "kpi": {"Open tasks": 15, "High priority open": 4, "Today's to-dos left": 13, "Flow 80 SDs submitted": 0.09278350515463918, "T5A items outstanding": 5, "Manholes completed": 0.6644951140065146, "Manholes waiting on you": 1, "Manholes with MEP engineer": 32}};
+const SAFE_DEFAULT = true;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NAMES = [];
+let safe = SAFE_DEFAULT;
+try { if (!SAFE_DEFAULT) safe = localStorage.getItem("rw-safe") === "1"; } catch (e) {}
+const T = s => { let x = String(s ?? ""); if (safe) for (const [a, b] of NAMES) x = x.split(a).join(b); return esc(x); };
+
+const AGENTS = [
+  {id:"LS", name:"Log Sweep Agent", skill:"ramhan-log-sweep", desc:"Reads Outlook (red-category Flow 80 threads, T5A threads, inbox) and updates the to-do, submission logs and this dashboard; drafts replies in the latest email of each chain.", cadence:"Daily, weekday mornings", tasks:["1","16","19","5","6"]},
+  {id:"MR", name:"Manhole Revision Agent", skill:"mep-civil-precast-review · landscape-level-review", desc:"Checks each plot's precast manhole and gully-trap drawings against the MEP underground plan, excavation and landscape levels: titles, datums, cover and invert levels, slopes, clouds, power manholes.", cadence:"On each new submission", tasks:["4","18"]},
+  {id:"HR", name:"Handover Reporter", skill:"ramhan-handover-summary", desc:"Turns the master log into a status note or handover brief for the Engineering Manager and whoever takes over.", cadence:"Weekly and at handover", tasks:["7"]},
+  {id:"OA", name:"Led by Omar", skill:"with the team", desc:"Design reviews and coordination that need a person: drawings with the draftsman, setting out, alum works, joinery details.", cadence:"Followed up from the to-do", tasks:["2","8","10","11","12-14","15","17"], human:true}
+];
+const ownerOf = id => AGENTS.find(a => a.tasks.includes(id)) || AGENTS[3];
+const ST = {"Done":["#c6efce","#006100"],"In progress":["#e4dfec","#5b3c88"],"Waiting on others":["#fff2cc","#7f6000"],"Pending my review":["#f9cb9c","#7f3f00"],"On track":["#d9ead3","#274e13"],"Not started":["#ffc7ce","#9c0006"],"On hold":["#e7e6e6","#595959"]};
+const pill = s => { const c = ST[s] || ["#e7e6e6","#595959"]; return `<span class="pill" style="background:${c[0]};color:${c[1]}">${esc(s)}</span>`; };
+const pc = v => v == null ? "" : Math.round(v * 100) + "%";
+
+const asof = "Wed 25 Nov 2026";
+document.getElementById("asof").textContent = "25 Nov 2026";
+document.getElementById("asof2").textContent = asof;
+
+let ticks = {};
+try { ticks = JSON.parse(localStorage.getItem("rw-ticks") || "{}"); } catch (e) {}
+function drawTodo() {
+  const left = D.today.filter((t, i) => !(ticks[i] ?? t.done)).length;
+  document.getElementById("todoCount").textContent = `${left} of ${D.today.length} left · ${asof}`;
+  document.getElementById("headline").textContent = `${left} to-dos today, ${D.kpi["High priority open"]} high-priority tasks open`;
+  document.getElementById("todo").innerHTML = D.today.map((t, i) => {
+    const done = ticks[i] ?? t.done; const o = t.task ? ownerOf(t.task.split(/[, ]/)[0]) : null;
+    return `<li class="${done ? "done" : ""}"><button class="chk" data-i="${i}" aria-pressed="${done}" aria-label="Mark done">${done ? "✓" : ""}</button>
+      <div><div class="t">${T(t.text)}</div><div class="d">${T([t.who, t.detail].filter(Boolean).join(" · "))}</div></div>
+      <span class="tag">${t.task ? "Task " + esc(t.task) + (o && !o.human ? " · " + o.id : "") : "New"}</span></li>`;
+  }).join("");
+}
+document.getElementById("todo").addEventListener("click", e => {
+  const b = e.target.closest(".chk"); if (!b) return; const i = b.dataset.i;
+  ticks[i] = !(ticks[i] ?? D.today[i].done);
+  try { localStorage.setItem("rw-ticks", JSON.stringify(ticks)); } catch (err) {}
+  drawTodo();
+});
+
+const K = D.kpi;
+document.getElementById("figs").innerHTML = [
+  [K["Open tasks"], "open tasks"], [K["High priority open"], "high priority"],
+  [pc(K["Manholes completed"]), "manholes complete"], [K["Manholes with MEP engineer"], "manholes awaiting site issue"],
+  [pc(K["Flow 80 SDs submitted"]), "Villa 80 SDs submitted"], [K["T5A items outstanding"], "T5A items outstanding"]
+].map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+
+const RUNS = {
+  sweep: ["Open Outlook: inbox, red-category threads, T5A threads", "Read Manhole Revisions, Sent Items and site forwards", "Update Master_Log.xlsx: to-do, Flow 80, T5A, manholes", "Draft replies in the latest email of each chain", "Refresh this dashboard and report back"],
+  mh: ["Collect new plot submissions from the team", "Check titles, datums and cover levels against excavation", "Check chamber invert levels and pipe slopes against MEP", "Mark clouds, openings, slab clashes and power manholes", "Write the review and update the manhole log"]
+};
+document.querySelectorAll("[data-run]").forEach(btn => btn.addEventListener("click", () => {
+  const box = btn.parentElement, ol = box.querySelector(".steps"), steps = RUNS[btn.dataset.run];
+  ol.style.display = "block"; ol.innerHTML = steps.map(s => `<li>${esc(s)}</li>`).join("") + `<li class="mut" style="padding-left:0">Preview only: not connected yet.</li>`;
+  btn.disabled = true; btn.textContent = "Running preview…";
+  const lis = [...ol.children]; let k = 0;
+  const tick = () => { if (k > 0) lis[k - 1].className = "ok"; if (k < steps.length) { lis[k].className = "on"; k++; setTimeout(tick, 650); } else { btn.disabled = false; btn.textContent = "Run again"; } };
+  tick();
+}));
+
+function drawFus() {
+  const mo = {Nov:10, Dec:11, Jan:0};
+  const key = f => { const [d, m] = f.split(" "); return (mo[m] ?? 0) * 40 + +d; };
+  const list = D.tasks.filter(t => t.fu && t.status !== "Done").sort((a, b) => key(a.fu) - key(b.fu)).slice(0, 6);
+  document.getElementById("fus").innerHTML = list.map(t => `<li><span>${esc(t.id)} · ${T(t.name)}</span><b style="white-space:nowrap">${esc(t.fu)}</b></li>`).join("");
+}
+function drawAgents() {
+  document.getElementById("agents").innerHTML = AGENTS.map(a => {
+    const ts = a.tasks.map(id => D.tasks.find(t => t.id === id)).filter(Boolean);
+    return `<article class="ag ${a.human ? "h" : ""}"><div class="who" style="display:flex;gap:10px;align-items:center"><span class="stamp" style="${a.human ? "border-style:dashed" : ""}">${a.id}</span><div><h3>${esc(a.name)}</h3><div class="k">${esc(a.skill)}</div></div></div>
+      <p class="sm">${esc(a.desc)}</p><div class="k">${esc(a.cadence)} · ${ts.length} tasks</div>
+      <ul>${ts.map(t => `<li><span>${esc(t.id)} · ${T(t.name)}</span>${pill(t.status)}</li>`).join("")}</ul></article>`;
+  }).join("");
+}
+
+let filt = "All";
+const FILTERS = ["All", "High priority", "Log Sweep Agent", "Manhole Revision Agent", "Handover Reporter", "Led by Omar"];
+document.getElementById("chips").innerHTML = FILTERS.map(f => `<button class="chip" aria-pressed="${f === filt}">${esc(f)}</button>`).join("");
+document.getElementById("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return; filt = b.textContent;
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b)); drawTasks();
+});
+function drawTasks() {
+  const list = D.tasks.filter(t => filt === "All" || (filt === "High priority" ? t.pri === "High" : ownerOf(t.id).name === filt));
+  const open = D.tasks.filter(t => t.status !== "Done").length;
+  document.getElementById("taskSum").textContent = `${open} open tasks across submissions, manholes, drawings, setting out and alum works. Showing ${list.length}.`;
+  document.getElementById("tasks").innerHTML = list.map(t => {
+    const o = ownerOf(t.id);
+    return `<div class="task"><div class="id">${esc(t.id)}</div>
+      <div><details><summary>${T(t.name)}</summary>${t.parts.length ? `<ul class="parts">${t.parts.map(p => `<li><span>${T(p.name)}${p.pos ? `<br><span class="mut">${T(p.pos)}</span>` : ""}</span>${pill(p.status)}</li>`).join("")}</ul>` : ""}</details>
+        <div class="sm mut">${T(t.pos)}</div><div class="sm"><b>Next:</b> ${T(t.next)}</div></div>
+      <div class="w sm"><div class="agt">${esc(o.id)} · ${esc(o.name)}</div><div class="mut">${T(t.who)}</div></div>
+      <div class="s">${pill(t.status)}<div class="sm mut" style="margin-top:4px">${esc(t.pri)} priority${t.fu ? ` · <span style="white-space:nowrap">${esc(t.fu)}</span>` : ""}</div></div>
+      <div class="f sm">${pc(t.pct)}<div class="bar"><i style="width:${Math.round((t.pct || 0) * 100)}%"></i></div></div></div>`;
+  }).join("");
+}
+
+const MS = [["Sent to Site","#2e7d32"],["Cast in situ (done)","#1b4d20"],["With MEP engineer","#1d4fd8"],["Waiting on me","#e07a10"],["Assigned","#e3b505"],["On hold","#8a8a8a"],["Not started","color-mix(in srgb,var(--ink) 16%,transparent)"]];
+function drawIslands() {
+  const tot = D.islands.reduce((s, i) => s + i.villas, 0), done = D.islands.reduce((s, i) => s + i.c[0] + i.c[1], 0);
+  document.getElementById("mhTitle").textContent = `${Math.round(done / tot * 100)}% of ${tot} villas' manholes are done`;
+  document.getElementById("islands").innerHTML = D.islands.map(i => `<div class="isl"><b class="sm">${esc(i.name)}</b><div class="cells">${
+    i.c.map((n, k) => `<i style="background:${MS[k][1]}"></i>`.repeat(n)).join("")}</div><span class="pct sm">${Math.round((i.c[0] + i.c[1]) / i.villas * 100)}%</span></div>`).join("");
+  const lab = s => safe && s === "With MEP engineer" ? "With MEP engineer" : s;
+  document.getElementById("legend").innerHTML = MS.map(([s, c], k) => `<span><i style="background:${c}"></i>${esc(lab(s))} ${D.islands.reduce((a, i) => a + i.c[k], 0)}</span>`).join("");
+}
+function drawTrades() {
+  const e = D.trades.reduce((s, t) => s + t.e, 0), s = D.trades.reduce((a, t) => a + t.s, 0);
+  document.getElementById("flTitle").textContent = `Villa 80: ${s} of ${e} shop drawings submitted`;
+  document.getElementById("trades").innerHTML = D.trades.map(t => `<div class="tr"><span class="sm"><b style="text-align:left">${T(t.t)}</b> <span class="mut">${T(t.co)}</span></span><b class="sm">${t.s} / ${t.e}</b>
+    <div class="bar"><i style="width:${Math.round(t.s / t.e * 100)}%;background:${t.s >= t.e ? "var(--green)" : "var(--blue)"}"></i></div></div>`).join("");
+}
+
+const sb = document.getElementById("safe");
+sb.checked = safe; if (SAFE_DEFAULT) { sb.disabled = true; sb.parentElement.style.display = "none"; }
+sb.addEventListener("change", () => { safe = sb.checked; try { localStorage.setItem("rw-safe", safe ? "1" : "0"); } catch (e) {} drawAll(); });
+function drawAll() { drawTodo(); drawFus(); drawAgents(); drawTasks(); drawIslands(); drawTrades(); document.getElementById("who").textContent = "Omar Abdellatif · Acting Engineering Manager · Ramhan Island, Abu Dhabi"; }
+drawAll();
+}
+</script>
+</body>
+</html>

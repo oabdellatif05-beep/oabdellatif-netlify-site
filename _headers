@@ -1,0 +1,25 @@
+# Security headers for every page and file
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Files whose names carry a version or a content hash never change: cache them for a year
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/img/src/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cover renders and the share image can be replaced under the same name: cache them for a week
+/img/renders/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/img/og.jpg
+  Cache-Control: public, max-age=604800
+
+# Pages, styles and scripts keep Netlify's default (checked on every visit), so an update shows at once.
