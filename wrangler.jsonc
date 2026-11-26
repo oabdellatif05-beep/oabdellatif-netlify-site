@@ -1,0 +1,10 @@
+{
+  // Static site on Cloudflare Workers. No build step. Deploy command: npx wrangler deploy.
+  "name": "oabdellatif-site",
+  "compatibility_date": "2026-11-16",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
