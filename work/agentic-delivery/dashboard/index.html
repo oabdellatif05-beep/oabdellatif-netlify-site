@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ramhan coordinator console</title>
+<title>Omar's Ramhan console</title>
 <meta name="claude:search" content="A personal command centre for a BIM coordinator on a 614-villa island project. Tabs for today's to-dos, subcontractor chasing, tasks, precast manholes, the team timeline and an automation skill library, with small AI suggestion bubbles and a command bar that replays agent runs. Looks like a quiet technical drawing set: fog paper, deep blue ink, one aqua accent. Similar to a project control dashboard or an engineering cockpit.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -82,7 +82,7 @@ button{cursor:pointer}
 
 <div class="app">
 <nav class="rail" id="rail" aria-label="Sections">
-  <div class="brand"><div class="mark">OA</div><div><b>Ramhan console</b><span>Coordination and BIM</span></div></div>
+  <div class="brand"><div class="mark">OA</div><div><b>Omar's Ramhan console</b><span>Built by <a href="https://www.oabdellatif.com/work/agentic-delivery/" target="_top" style="color:inherit">Omar Abdellatif</a></span></div></div>
   <div id="navs"></div>
   <div class="railfoot">
     <div>Names replaced with roles</div>
@@ -104,6 +104,7 @@ button{cursor:pointer}
 
 <!-- TODAY -->
 <style>
+.intro{display:flex;gap:14px;align-items:start;background:var(--accw);border:1px solid color-mix(in srgb,var(--aqua) 35%,transparent);border-radius:12px;padding:12px 10px 12px 16px;margin-bottom:22px;font-size:14px}.intro p{margin:0;flex:1}.intro[hidden]{display:none}.intro button{border:0;background:none;min-width:36px;min-height:36px;font-size:18px;color:var(--ink2);border-radius:8px}
 .hello{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:22px}
 .kpi{padding:14px 16px 14px 0;border-right:1px solid var(--rule2)}.kpi:last-child{border:0}
@@ -142,6 +143,7 @@ button{cursor:pointer}
 @media(max-width:720px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{border-bottom:1px solid var(--rule2)}.kpi + .kpi{padding-left:0}.kpi:nth-child(even){padding-left:16px}.hello{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="view" id="v-today" hidden>
+  <div class="intro" id="intro"><p><b>Built by me, for me.</b> I designed this console for my own coordination job on Ramhan Island. It reads my real log and runs the Claude skills I wrote for me and my team. Names are replaced with roles.</p><button id="introX" aria-label="Close">×</button></div>
   <div class="hello">
     <div><p class="mut sm" style="margin:0 0 6px">Thursday 17 December · Ramhan Island</p><h1 style="font-size:clamp(28px,3.6vw,42px)" id="greet">Morning, Omar. 15 things need you today.</h1>
       <div class="ai" id="aiToday"></div></div>
@@ -522,6 +524,8 @@ $("#drX").onclick=()=>{clearInterval(timer);$("#dr").classList.remove("on")};
 $("#menu").onclick=()=>$("#rail").classList.toggle("open");
 
 $("#cd").textContent=-days(LEAVE);
+if(store.get("intro",0)) $("#intro").hidden=true;
+$("#introX").onclick=()=>{store.set("intro",1);$("#intro").hidden=true};
 addEventListener("hashchange",()=>go(location.hash.slice(1)));
 drawAll();
 }
