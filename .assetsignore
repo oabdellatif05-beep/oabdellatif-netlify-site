@@ -4,4 +4,3 @@ wrangler.jsonc
 .github
 README.md
 node_modules
-worker.js

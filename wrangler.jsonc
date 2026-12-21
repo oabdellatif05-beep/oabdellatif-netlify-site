@@ -1,17 +1,10 @@
 {
   // Static site on Cloudflare Workers. No build step. Deploy command: npx wrangler deploy.
-  // Temporary step while removing the link tracker: this deploy deletes the LinkLog
-  // Durable Object and its stored visits. The next commit restores the plain static config.
   "name": "oabdellatif-site",
-  "main": "worker.js",
   "compatibility_date": "2026-11-16",
   "assets": {
     "directory": "./",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
-  },
-  "migrations": [
-    { "tag": "v1", "new_sqlite_classes": ["LinkLog"] },
-    { "tag": "v2", "deleted_classes": ["LinkLog"] }
-  ]
+  }
 }
