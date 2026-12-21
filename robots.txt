@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /p/
+Disallow: /p-stats
 
 Sitemap: https://oabdellatif.com/sitemap.xml
